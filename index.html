@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tıkla Skor Yap</title>
+    <style>
+        body {
+            background: #111;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+            margin-top: 100px;
+        }
+        button {
+            padding: 30px 50px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Tıkla Skor Yap</h1>
+<p>Süre: <span id="time">10</span> saniye</p>
+<p>Skor: <span id="score">0</span></p>
+
+<button onclick="clickButton()">TIKLA</button>
+
+<script>
+let score = 0;
+let time = 10;
+let gameOver = false;
+
+function clickButton() {
+    if (!gameOver) {
+        score++;
+        document.getElementById("score").innerText = score;
+    }
+}
+
+let timer = setInterval(() => {
+    time--;
+    document.getElementById("time").innerText = time;
+
+    if (time <= 0) {
+        gameOver = true;
+        clearInterval(timer);
+        alert("Oyun bitti! Skorun: " + score);
+    }
+}, 1000);
+</script>
+
+</body>
+</html>
